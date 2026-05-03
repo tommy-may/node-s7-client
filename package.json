@@ -1,0 +1,67 @@
+{
+  "name": "node-s7-client",
+  "version": "1.0.0",
+  "description": "Type-safe Node.js wrapper for node-snap7 — event-driven S7 PLC client with automatic reconnection, adaptive DB polling and full TypeScript support.",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "imports": {
+    "#pkg/*": "./packages/*"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/src/index.js",
+      "types": "./dist/src/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc && tsc-alias",
+    "test": "node --import tsx/esm --test 'test/unit/*.test.ts'",
+    "type:check": "tsc --noEmit",
+    "format": "prettier . --write",
+    "lint:fix": "eslint --fix .",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "**/*": [
+      "eslint --fix --cache",
+      "prettier --write --ignore-unknown"
+    ]
+  },
+  "keywords": [
+    "snap7",
+    "s7",
+    "plc",
+    "siemens",
+    "node-snap7"
+  ],
+  "author": "Tommaso Lisella",
+  "license": "ISC",
+  "packageManager": "pnpm@10.33.2",
+  "type": "module",
+  "dependencies": {
+    "node-snap7": "^1.0.9"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^25.6.0",
+    "@types/node-snap7": "^0.2.24",
+    "eslint": "^10.2.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-perfectionist": "^5.9.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "prettier": "^3.8.3",
+    "tsc-alias": "^1.8.16",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.59.0"
+  },
+  "files": [
+    "dist/src"
+  ],
+  "homepage": "https://github.com/tommy-may/node-s7-client",
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/tommy-may/node-s7-client.git"
+  }
+}

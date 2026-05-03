@@ -1,0 +1,19 @@
+{
+  "extends": "./packages/config/tsconfig.base",
+  "compilerOptions": {
+    // File Layout
+    "rootDir": "./",
+    "outDir": "./dist",
+
+    // Path Alias
+    "paths": {
+      "#pkg/*": ["./packages/*"],
+      "@/*": ["./src/*"]
+    }
+  },
+  "tsc-alias": {
+    "resolveFullPaths": true
+  },
+  "include": ["src", "packages", ".prettierrc.mjs", "eslint.config.mjs"],
+  "exclude": ["node_modules", "dist"]
+}
